@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn Tập Tiếng Anh 11 - Hệ Thống Thi Trắc Nghiệm Online</title>
+<style>
+  :root {
+    --primary: #ec4899;
+    --primary-hover: #db2777;
+    --primary-light: #fdf2f8;
+    --primary-border: #fbcfe8;
+    --secondary: #f43f5e;
+    --bg: #fff5f7;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --success: #10b981;
+    --success-bg: #ecfdf5;
+    --danger: #ef4444;
+    --danger-bg: #fef2f2;
+    --shadow: 0 10px 25px -5px rgba(236, 72, 153, 0.12), 0 8px 10px -6px rgba(236, 72, 153, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background: linear-gradient(135deg, #fff1f2 0%, #fce7f3 50%, #fdf2f8 100%);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  header {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--primary-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 14px 24px;
+    box-shadow: 0 2px 10px rgba(236, 72, 153, 0.06);
+  }
+
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--primary-hover);
+  }
+
+  .brand-badge {
+    background: linear-gradient(135deg, #ec4899, #f43f5e);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .timer-box {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    background: var(--primary-light);
+    border: 1px solid var(--primary-border);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    color: var(--primary-hover);
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 28px auto;
+    padding: 0 16px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--primary-border);
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    color: #9d174d;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    font-size: 0.98rem;
+  }
+
+  .setup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+    color: #831843;
+  }
+
+  select, input[type="number"], input[type="text"], input[type="file"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--primary-border);
+    border-radius: 12px;
+    font-size: 0.95rem;
+    background: #fff;
+    color: var(--text-main);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  select:focus, input:focus {
+    border-color: var(--primary);
+  }
+
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 22px;
+    font-weight: 500;
+    color: #831843;
+    cursor: pointer;
+  }
+
+  .checkbox-row input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+  }
+
+  .btn {
+    background: linear-gradient(135deg, #ec4899, #f43f5e);
+    color: white;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.4);
+  }
+
+  .section-title {
+    background: linear-gradient(90deg, #fce7f3, #fff1f2);
+    border-left: 5px solid var(--primary);
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #9d174d;
+    margin: 28px 0 16px;
+  }
+
+  .q-card {
+    background: white;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 18px;
+    border: 1px solid #fce7f3;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.82rem;
+    color: var(--primary-hover);
+    font-weight: 600;
+  }
+
+  .q-text {
+    font-size: 1.03rem;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 16px;
+    color: #111827;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #f3e8ff;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fafafa;
+  }
+
+  .option-item:hover {
+    background: var(--primary-light);
+    border-color: var(--primary-border);
+  }
+
+  .option-item input[type="radio"] {
+    margin-top: 3px;
+    accent-color: var(--primary);
+    transform: scale(1.15);
+  }
+
+  .option-item.correct {
+    background: var(--success-bg) !important;
+    border-color: var(--success) !important;
+    color: #065f46;
+    font-weight: 600;
+  }
+
+  .option-item.wrong {
+    background: var(--danger-bg) !important;
+    border-color: var(--danger) !important;
+    color: #991b1b;
+  }
+
+  .tf-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+  }
+
+  .tf-table th, .tf-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #fce7f3;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  .tf-table th {
+    background: var(--primary-light);
+    color: #9d174d;
+  }
+
+  .tf-center {
+    text-align: center !important;
+    width: 70px;
+  }
+
+  .tf-center input {
+    accent-color: var(--primary);
+    transform: scale(1.2);
+    cursor: pointer;
+  }
+
+  .short-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 340px;
+  }
+
+  .feedback-badge {
+    margin-top: 10px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-block;
+  }
+
+  .fb-correct {
+    background: var(--success-bg);
+    color: #065f46;
+  }
+
+  .fb-wrong {
+    background: var(--danger-bg);
+    color: #991b1b;
+  }
+
+  .result-banner {
+    background: linear-gradient(135deg, #fdf2f8, #ffe4e6);
+    border: 2px solid var(--primary);
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 24px;
+    display: none;
+  }
+
+  .score-big {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary-hover);
+    margin: 8px 0;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .upload-toggle {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--primary-border);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-badge">TIẾNG ANH 11</span>
+      <span>Hệ Thống Thi Trắc Nghiệm Online</span>
+    </div>
+    <div class="timer-box" id="timerBox">
+      <span>Thời gian: <span id="timeDisplay">45:00</span></span>
+      <button class="btn" style="padding: 6px 14px; font-size: 0.85rem;" onclick="submitQuiz()">Nộp bài</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Màn hình thiết lập -->
+  <div class="card" id="setupScreen">
+    <h1>Đề Cương Ôn Tập Cuối Kì I - Tiếng Anh 11</h1>
+    <p class="subtitle">Đã tích hợp sẵn 102 câu hỏi trắc nghiệm (Pronunciation, Vocabulary, Grammar, Reading &amp; Writing) kèm đáp án tự động chấm điểm.</p>
+
+    <div class="setup-grid">
+      <div class="form-group">
+        <label for="topicFilter">Chọn chuyên đề / phần thi:</label>
+        <select id="topicFilter">
+          <option value="ALL">Tất cả các chuyên đề (102 câu)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="timeInput">Thời gian làm bài (phút):</label>
+        <input type="number" id="timeInput" value="45" min="1" max="180">
+      </div>
+    </div>
+
+    <label class="checkbox-row">
+      <input type="checkbox" id="shuffleCheck">
+      <span>Xáo trộn thứ tự câu hỏi trong mỗi chuyên đề</span>
+    </label>
+
+    <button class="btn" onclick="startQuiz()">Bắt đầu làm bài</button>
+
+    <div class="upload-toggle">
+      <details>
+        <summary style="cursor:pointer; font-weight:600; color:#be185d;">Tùy chọn: Nạp file .CSV khác nếu muốn đổi đề</summary>
+        <div style="margin-top: 10px;">
+          <input type="file" id="csvFileInput" accept=".csv" onchange="handleCSVUpload(event)">
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- Kết quả sau khi nộp -->
+  <div class="result-banner" id="resultBanner">
+    <div style="font-weight:700; color:#9d174d; font-size:1.1rem;">KẾT QUẢ BÀI LÀM</div>
+    <div class="score-big" id="scoreText">0.0 / 10</div>
+    <div id="detailText" style="color:#4b5563; margin-bottom:16px;"></div>
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <button class="btn" onclick="resetToSetup()">Làm lại / Chọn chuyên đề khác</button>
+    </div>
+  </div>
+
+  <!-- Khu vực hiển thị đề thi -->
+  <div id="quizArea" class="hidden">
+    <div id="questionsContainer"></div>
+    <div style="text-align:center; margin-top:28px;" id="bottomSubmitWrap">
+      <button class="btn" style="padding:14px 36px; font-size:1.05rem;" onclick="submitQuiz()">Nộp bài &amp; Xem điểm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let ALL_QUESTIONS = [{"Chủ đề": "I. Pronunciation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 1. Choose the word whose underlined part differs from the other three in pronunciation: A. underm[i]ne, B. imag[i]ne, C. discipl[i]ne, D. determ[i]ne", "Đáp án A": "undermine", "Đáp án B": "imagine", "Đáp án C": "discipline", "Đáp án D": "determine", "Đáp án đúng": "A"}, {"Chủ đề": "I. Pronunciation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 2. Choose the word whose underlined part differs from the other three in pronunciation: A. [ch]annel, B. tea[ch]er, C. [ch]emist, D. [ch]ildren", "Đáp án A": "channel", "Đáp án B": "teacher", "Đáp án C": "chemist", "Đáp án D": "children", "Đáp án đúng": "C"}, {"Chủ đề": "I. Pronunciation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 3. Choose the word whose underlined part differs from the other three in pronunciation: A. s[u]ffer, B. s[u]stain, C. p[u]nish, D. th[u]nder", "Đáp án A": "suffer", "Đáp án B": "sustain", "Đáp án C": "punish", "Đáp án D": "thunder", "Đáp án đúng": "B"}, {"Chủ đề": "I. Pronunciation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 4. Choose the word whose underlined part differs from the other three in pronunciation: A. vi[s]ion, B. [s]cience, C. [s]uccess, D. [s]ystem", "Đáp án A": "vision", "Đáp án B": "science", "Đáp án C": "success", "Đáp án D": "system", "Đáp án đúng": "A"}, {"Chủ đề": "I. Pronunciation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 5. Choose the word whose underlined part differs from the other three in pronunciation: A. dr[ea]my, B. m[ea]ning, C. p[ea]ceful, D. st[ea]dy", "Đáp án A": "dreamy", "Đáp án B": "meaning", "Đáp án C": "peaceful", "Đáp án D": "steady", "Đáp án đúng": "D"}, {"Chủ đề": "I. Pronunciation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 6. Choose the word that differs from the rest in the position of the main stress:", "Đáp án A": "difference", "Đáp án B": "family", "Đáp án C": "importance", "Đáp án D": "motorbike", "Đáp án đúng": "C"}, {"Chủ đề": "I. Pronunciation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 7. Choose the word that differs from the rest in the position of the main stress:", "Đáp án A": "generate", "Đáp án B": "maximize", "Đáp án C": "innovate", "Đáp án D": "understand", "Đáp án đúng": "D"}, {"Chủ đề": "I. Pronunciation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 8. Choose the word that differs from the rest in the position of the main stress:", "Đáp án A": "habitant", "Đáp án B": "detector", "Đáp án C": "harmony", "Đáp án D": "quality", "Đáp án đúng": "B"}, {"Chủ đề": "I. Pronunciation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 9. Choose the word that differs from the rest in the position of the main stress:", "Đáp án A": "limit", "Đáp án B": "obey", "Đáp án C": "forbid", "Đáp án D": "impose", "Đáp án đúng": "A"}, {"Chủ đề": "I. Pronunciation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 10. Choose the word that differs from the rest in the position of the main stress:", "Đáp án A": "rubbish", "Đáp án B": "future", "Đáp án C": "effect", "Đáp án D": "lightning", "Đáp án đúng": "C"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 1. With just 30 minutes of physical activity each day, you can ______ enhance your mental and physical well – being.", "Đáp án A": "significantly", "Đáp án B": "totally", "Đáp án C": "increasingly", "Đáp án D": "critically", "Đáp án đúng": "A"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 2. Fruits and vegetables are rich in vitamins and ______ that help your body stay strong.", "Đáp án A": "minerals", "Đáp án B": "flavors", "Đáp án C": "fats", "Đáp án D": "chemicals", "Đáp án đúng": "A"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 3. Vaccines are essential in helping to ______ infectious diseases such as influenza, measles, and tetanus.", "Đáp án A": "pick out", "Đáp án B": "fight off", "Đáp án C": "take out", "Đáp án D": "break off", "Đáp án đúng": "B"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 4. When methane is ______ into the air, it becomes a serious environmental threat.", "Đáp án A": "picked up", "Đáp án B": "made progress", "Đáp án C": "switched to", "Đáp án D": "let out", "Đáp án đúng": "D"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 5. Many old people ______ health problems because they don’t move much.", "Đáp án A": "throw up", "Đáp án B": "suffer from", "Đáp án C": "turn off", "Đáp án D": "spread out", "Đáp án đúng": "B"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 6. ______ equality is important, but different generations have different ideas about how to make it more normal and accepted in life.", "Đáp án A": "Social", "Đáp án B": "Cultural", "Đáp án C": "Gender", "Đáp án D": "Economic", "Đáp án đúng": "C"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 7. Talking openly can prevent ______ and build stronger family bonds.", "Đáp án A": "tradition", "Đáp án B": "opinion", "Đáp án C": "career", "Đáp án D": "conflict", "Đáp án đúng": "D"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 8. ______ can help young people make better life choices.", "Đáp án A": "Influential members family", "Đáp án B": "Family influential members", "Đáp án C": "Influential family members", "Đáp án D": "Members influential family", "Đáp án đúng": "C"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 9. Family meals are important for ______ across generations.", "Đáp án A": "bonds social building", "Đáp án B": "bonds building social", "Đáp án C": "social building bonds", "Đáp án D": "building social bonds", "Đáp án đúng": "D"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 10. Without strong ______, it's impossible to maintain a sustainable urban lifestyle.", "Đáp án A": "infrastructure", "Đáp án B": "transportation", "Đáp án C": "organization", "Đáp án D": "exhibition", "Đáp án đúng": "A"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 11. Smart homes are designed to be more ______, allowing better control of lights and temperature.", "Đáp án A": "sustainable", "Đáp án B": "interactive", "Đáp án C": "eco – friendly", "Đáp án D": "digital", "Đáp án đúng": "B"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 12. Several blocks in the city were turned into ______ to promote walking and reduce traffic.", "Đáp án A": "street markets", "Đáp án B": "public squares", "Đáp án C": "pedestrian zones", "Đáp án D": "bike zones", "Đáp án đúng": "C"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 13. The local government invested in building a safe ______ to encourage people to cycle daily.", "Đáp án A": "bike rack", "Đáp án B": "driving road", "Đáp án C": "car lane", "Đáp án D": "cycle path", "Đáp án đúng": "D"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 14. Children love to ______ water during the traditional water festival in Southeast Asian countries.", "Đáp án A": "spray", "Đáp án B": "splash", "Đáp án C": "wipe", "Đáp án D": "pour", "Đáp án đúng": "B"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 15. Through ______ activities, Viet Nam has helped achieve peace in the global community.", "Đáp án A": "interesting", "Đáp án B": "exciting", "Đáp án C": "peacekeeping", "Đáp án D": "influencing", "Đáp án đúng": "C"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 16. Meeting students from different ASEAN backgrounds provided an ______ lesson in cultural understanding.", "Đáp án A": "eye-opening", "Đáp án B": "easygoing", "Đáp án C": "transformative", "Đáp án D": "educational", "Đáp án đúng": "A"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 17. Through ______, students gain a broader perspective on life in other ASEAN countries.", "Đáp án A": "training camps", "Đáp án B": "business meetings", "Đáp án C": "cultural exchange", "Đáp án D": "final exams", "Đáp án đúng": "C"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 18. Toxic gases can ______ into the atmosphere if factories don't have proper safety systems.", "Đáp án A": "flow", "Đáp án B": "escape", "Đáp án C": "melt", "Đáp án D": "switch", "Đáp án đúng": "B"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 19. Global warming poses a serious ______ to low-lying countries that are vulnerable to sea level rise.", "Đáp án A": "threat", "Đáp án B": "cause", "Đáp án C": "progress", "Đáp án D": "emission", "Đáp án đúng": "A"}, {"Chủ đề": "II. Vocabulary", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 20. Black smoke ______ of the building before firefighters arrived to control the fire.", "Đáp án A": "release by", "Đáp án B": "flowed out", "Đáp án C": "escaped from", "Đáp án D": "let out", "Đáp án đúng": "B"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 1. I have received treatment for my health problem ______.", "Đáp án A": "just", "Đáp án B": "ago", "Đáp án C": "since", "Đáp án D": "recently", "Đáp án đúng": "D"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 2. Emma ______ down on fast food significantly for a few months because she wants to adopt a healthier lifestyle.", "Đáp án A": "was cutting", "Đáp án B": "cut", "Đáp án C": "has cut", "Đáp án D": "had cut", "Đáp án đúng": "C"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 3. Many of the diseases that can be cured today ______ likely to cause death in the past.", "Đáp án A": "are", "Đáp án B": "were", "Đáp án C": "have been", "Đáp án D": "will be", "Đáp án đúng": "B"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 4. Thien Huy ______ up fast food because he wanted to lose weight, and now he feels much better.", "Đáp án A": "gives", "Đáp án B": "has given", "Đáp án C": "had given", "Đáp án D": "gave", "Đáp án đúng": "D"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 5. According to school regulations, you ______ wear shorts to school. Please put your school uniform on.", "Đáp án A": "can’t", "Đáp án B": "mustn’t", "Đáp án C": "needn’t", "Đáp án D": "shouldn’t", "Đáp án đúng": "B"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 6. You should be yourself! You ______ worry too much about what other people think about you.", "Đáp án A": "needn’t", "Đáp án B": "didn’t have to", "Đáp án C": "shouldn’t", "Đáp án D": "can’t", "Đáp án đúng": "C"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 7. I think parents ______ compare their children to others. They will become less confident in their abilities.", "Đáp án A": "should", "Đáp án B": "have to", "Đáp án C": "must", "Đáp án D": "shouldn’t", "Đáp án đúng": "D"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 8. – “Should I bring my laptop to the family gathering?” – “No, you ______. We're just going to talk and eat.”", "Đáp án A": "mustn’t", "Đáp án B": "shouldn’t", "Đáp án C": "can’t", "Đáp án D": "needn’t", "Đáp án đúng": "D"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 9. The smart lighting system ______ brighter when it senses movement.", "Đáp án A": "appears", "Đáp án B": "is appearing", "Đáp án C": "is appeared", "Đáp án D": "appeared", "Đáp án đúng": "A"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 10. Urban designers ______ about how to improve green space for better living.", "Đáp án A": "think", "Đáp án B": "are thinking", "Đáp án C": "are thought", "Đáp án D": "thinks", "Đáp án đúng": "B"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 11. The flowers in the garden smell ______ after the rain.", "Đáp án A": "pleasantly", "Đáp án B": "pleasure", "Đáp án C": "pleasingly", "Đáp án D": "pleasant", "Đáp án đúng": "D"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 12. The sky looks ______ this morning, so we should take an umbrella with us.", "Đáp án A": "cloudily", "Đáp án B": "cloudiness", "Đáp án C": "cloudy", "Đáp án D": "cloud", "Đáp án đúng": "C"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 13. I appreciate ______ the opportunity to give a talk about ASEAN at your school.", "Đáp án A": "having", "Đáp án B": "to have", "Đáp án C": "have", "Đáp án D": "had", "Đáp án đúng": "A"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 14. Some people can't get used to ______ Vietnamese noodles with chopsticks.", "Đáp án A": "eat", "Đáp án B": "eating", "Đáp án C": "be eating", "Đáp án D": "have eaten", "Đáp án đúng": "B"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 15. ______ in ASEAN youth activities helps Vietnamese students learn more about regional issues.", "Đáp án A": "Joined", "Đáp án B": "Joining", "Đáp án C": "Join", "Đáp án D": "To join", "Đáp án đúng": "B"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 16. ______ excessive amounts of personal information on social media can expose users to serious privacy risks.", "Đáp án A": "Share", "Đáp án B": "To share", "Đáp án C": "Sharing", "Đáp án D": "Shared", "Đáp án đúng": "C"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 17. ______ by climate change, farmers are changing their farming methods.", "Đáp án A": "Affected", "Đáp án B": "Having affected", "Đáp án C": "Affecting", "Đáp án D": "To affect", "Đáp án đúng": "A"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 18. ______ quickly, the ice causes sea levels to rise.", "Đáp án A": "To melt", "Đáp án B": "Melting", "Đáp án C": "Having melted", "Đáp án D": "Melt", "Đáp án đúng": "B"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 19. ______ by the alarming rate of deforestation, environmentalists have called for stricter regulations on logging activities.", "Đáp án A": "Concerned", "Đáp án B": "Having concerning", "Đáp án C": "To concern", "Đáp án D": "Concerning", "Đáp án đúng": "A"}, {"Chủ đề": "III. Grammar", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 20. ______ the harmful effects of plastic pollution, many coastal communities have introduced bans on single-use plastics.", "Đáp án A": "Recognizing", "Đáp án B": "Recognized", "Đáp án C": "Having been recognized", "Đáp án D": "To recognizing", "Đáp án đúng": "A"}, {"Chủ đề": "Reading 1: Organic Food", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Read the passage: 'Is organic food safer and more nutritious? Many farmers and consumers believe it is. They think agricultural chemicals can (1) ______ serious illnesses like cancer, but there isn’t much evidence proving this is true. (2) ______, recent studies have shown that eating organically-grown produce reduces your chances of developing heart disease. Many doctors think it's more important to stop dangerous bacteria (3) ______ contaminating foods... Many doctors also believe we (4) ______ reduce the amount of sugar in our diets... They recommend carefully checking the list of (5) ______ on processed food and drinks...' — Question 1: Blank (1)", "Đáp án A": "make", "Đáp án B": "cause", "Đáp án C": "do", "Đáp án D": "create", "Đáp án đúng": "B"}, {"Chủ đề": "Reading 1: Organic Food", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 1 (Organic Food) — Question 2: Blank (2)", "Đáp án A": "However", "Đáp án B": "therefore", "Đáp án C": "As a result", "Đáp án D": "Consequently", "Đáp án đúng": "A"}, {"Chủ đề": "Reading 1: Organic Food", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 1 (Organic Food) — Question 3: Blank (3)", "Đáp án A": "for", "Đáp án B": "to", "Đáp án C": "from", "Đáp án D": "at", "Đáp án đúng": "C"}, {"Chủ đề": "Reading 1: Organic Food", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 1 (Organic Food) — Question 4: Blank (4)", "Đáp án A": "should", "Đáp án B": "shouldn’t", "Đáp án C": "must", "Đáp án D": "mustn’t", "Đáp án đúng": "A"}, {"Chủ đề": "Reading 1: Organic Food", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 1 (Organic Food) — Question 5: Blank (5)", "Đáp án A": "materials", "Đáp án B": "qualities", "Đáp án C": "components", "Đáp án D": "ingredients", "Đáp án đúng": "D"}, {"Chủ đề": "Reading 2: Generation Gap", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Read the passage: 'Generation gap occurs not only between parents and children but also between teachers and students. Students are likely to enjoy the classes of an open-minded teacher, (6) ______ shows mutual respect to the students. The teachers, who tend to keep their students under unnecessary strict disciplines and practise hard ways to make them (7) ______ the orders, are usually disliked by the students. This narrow-minded thinking, especially seen in the teachers from older generation, eventually creates a gap (8) ______ the students and teachers. Another difference is the use of technology. Young teachers tend to use more digital (9) ______ in class for their lessons... To (10) ______ the generation gap, parents or teachers must be close to their children...' — Question 6: Blank (6)", "Đáp án A": "which", "Đáp án B": "who", "Đáp án C": "whom", "Đáp án D": "that", "Đáp án đúng": "B"}, {"Chủ đề": "Reading 2: Generation Gap", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 2 (Generation Gap) — Question 7: Blank (7)", "Đáp án A": "obey", "Đáp án B": "to obey", "Đáp án C": "obeying", "Đáp án D": "obeyed", "Đáp án đúng": "A"}, {"Chủ đề": "Reading 2: Generation Gap", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 2 (Generation Gap) — Question 8: Blank (8)", "Đáp án A": "either", "Đáp án B": "all", "Đáp án C": "between", "Đáp án D": "among", "Đáp án đúng": "C"}, {"Chủ đề": "Reading 2: Generation Gap", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 2 (Generation Gap) — Question 9: Blank (9)", "Đáp án A": "techniques", "Đáp án B": "devices", "Đáp án C": "services", "Đáp án D": "methods", "Đáp án đúng": "B"}, {"Chủ đề": "Reading 2: Generation Gap", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 2 (Generation Gap) — Question 10: Blank (10)", "Đáp án A": "heal", "Đáp án B": "bring", "Đáp án C": "build", "Đáp án D": "bridge", "Đáp án đúng": "D"}, {"Chủ đề": "Reading 3: ASEAN", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Read the passage: 'ASEAN, which (11) ______ for the Association of Southeast Asian Nations, is a regional organization composed of ten countries in Southeast Asia. (12) ______ in 1967, ASEAN’s main objective was to promote cooperation and integration among its member states... These nations work together (13) ______ a wide range of issues, including trade, security, cultural exchange, and social development... ASEAN offers numerous opportunities for economic development and (14) ______ exchange. Its combined population of over 650 million makes it one of the largest markets in the world. (15) ______, ASEAN’s strategic location has contributed to its emergence as a hub for international trade and investment.' — Question 11: Blank (11)", "Đáp án A": "sets", "Đáp án B": "accounts", "Đáp án C": "calls", "Đáp án D": "stands", "Đáp án đúng": "D"}, {"Chủ đề": "Reading 3: ASEAN", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 3 (ASEAN) — Question 12: Blank (12)", "Đáp án A": "Founding", "Đáp án B": "Found", "Đáp án C": "Founded", "Đáp án D": "Having founded", "Đáp án đúng": "C"}, {"Chủ đề": "Reading 3: ASEAN", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 3 (ASEAN) — Question 13: Blank (13)", "Đáp án A": "in", "Đáp án B": "on", "Đáp án C": "at", "Đáp án D": "of", "Đáp án đúng": "B"}, {"Chủ đề": "Reading 3: ASEAN", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 3 (ASEAN) — Question 14: Blank (14)", "Đáp án A": "cultural", "Đáp án B": "traditional", "Đáp án C": "language", "Đáp án D": "knowledge", "Đáp án đúng": "A"}, {"Chủ đề": "Reading 3: ASEAN", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 3 (ASEAN) — Question 15: Blank (15)", "Đáp án A": "However", "Đáp án B": "Because", "Đáp án C": "Moreover", "Đáp án D": "Although", "Đáp án đúng": "C"}, {"Chủ đề": "Reading 4: Sleep & Health", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Passage (Sleep & Health): Sleeping with the light on could be bad for our health and increase the risk of diabetes and heart diseases. About 40% of people sleep with artificial light. Sleeping in the dark is harder in cities due to outdoor light at night. Dr Phyllis Zee (Northwestern University) studied 20 people and found sleeping with light on raises blood sugar levels because light stimulates brain activity. Three tips: turn off lights, avoid white/blue light, use a blackout curtain or eye mask. — Question 1: What is the best title for the passage?", "Đáp án A": "Light and the Risk of Illness", "Đáp án B": "Sleep and Medicine", "Đáp án C": "Sleep and the Risk of Illness", "Đáp án D": "Sleep and Sleep Medicine", "Đáp án đúng": "C"}, {"Chủ đề": "Reading 4: Sleep & Health", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 4 (Sleep & Health) — Question 2: According to the passage, why do people who live in cities find sleeping in the dark difficult?", "Đáp án A": "Because all people in cities never turn off the lights when they sleep.", "Đáp án B": "Because they sleep with an artificial light, like a television.", "Đáp án C": "Because there is a lot of outdoor light at night in cities.", "Đáp án D": "Because people in cities like sleeping with white or blue light.", "Đáp án đúng": "C"}, {"Chủ đề": "Reading 4: Sleep & Health", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 4 (Sleep & Health) — Question 3: According to the passage, how many people took part in Dr. Zee's study?", "Đáp án A": "10 people.", "Đáp án B": "20 people.", "Đáp án C": "30 people.", "Đáp án D": "40 people.", "Đáp án đúng": "B"}, {"Chủ đề": "Reading 4: Sleep & Health", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 4 (Sleep & Health) — Question 4: The pronoun 'They' in paragraph 2 refers to ______.", "Đáp án A": "the researchers", "Đáp án B": "people sleeping with lights on", "Đáp án C": "diabetes and heart diseases", "Đáp án D": "people in cities", "Đáp án đúng": "A"}, {"Chủ đề": "Reading 4: Sleep & Health", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 4 (Sleep & Health) — Question 5: Mai often leaves her bedroom light on while sleeping. After learning about Dr. Zee's research, what should Mai do to reduce the risk of illness?", "Đáp án A": "Keep the light on to help her sleep better.", "Đáp án B": "Watch television until she falls asleep.", "Đáp án C": "Turn off the lights and use a blackout curtain if necessary.", "Đáp án D": "Use a brighter light in her bedroom.", "Đáp án đúng": "C"}, {"Chủ đề": "Reading 5: Global Warming", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Passage (Global Warming): Greenhouse gases absorb heat from the sun and control climate; increasing them traps more heat and upsets balance. Earth's temperature rose 1°F this century and 'it' could rise 2-8°F in the next 100 years. Sea levels could rise, ice sheets melt, coastal areas flood, plants/animals suffer/die out, and weather becomes more violent and 'extreme' (more forest fires in some places, more rain/snow/storms/floods in others). — Question 1: What is the passage mainly about?", "Đáp án A": "Global warming and its negative effects.", "Đáp án B": "Global warming and forest fires.", "Đáp án C": "Global warming and suggested solutions.", "Đáp án D": "Global warming and its advantages.", "Đáp án đúng": "A"}, {"Chủ đề": "Reading 5: Global Warming", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 5 (Global Warming) — Question 2: According to the passage, gases control our climate by ______.", "Đáp án A": "increasing its level", "Đáp án B": "absorbing the heat", "Đáp án C": "changing the environment", "Đáp án D": "upsetting the balance", "Đáp án đúng": "B"}, {"Chủ đề": "Reading 5: Global Warming", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 5 (Global Warming) — Question 3: The word 'it' in paragraph 3 refers to ______.", "Đáp án A": "century", "Đáp án B": "global warming", "Đáp án C": "temperature", "Đáp án D": "environment", "Đáp án đúng": "C"}, {"Chủ đề": "Reading 5: Global Warming", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 5 (Global Warming) — Question 4: The word 'extreme' in paragraph 4 is closest in meaning to ______.", "Đáp án A": "severe", "Đáp án B": "gentle", "Đáp án C": "quiet", "Đáp án D": "peaceful", "Đáp án đúng": "A"}, {"Chủ đề": "Reading 5: Global Warming", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 5 (Global Warming) — Question 5: Which of the following is TRUE according to the passage?", "Đáp án A": "Climate change would cause forest fires everywhere.", "Đáp án B": "Scientists have all agreed about global warming.", "Đáp án C": "The gases we increase trap even more heat.", "Đáp án D": "Scientists say that global warming can never change the environment.", "Đáp án đúng": "C"}, {"Chủ đề": "Reading 6: ASEAN Climate Change", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Passage (ASEAN Climate Change): ASEAN Joint Statements on Climate Change articulate ASEAN's common position at UNFCCC COPs and are adopted by ASEAN Leaders during annual ASEAN Summits. Thirteen statements ('those') were issued from 2007 to 2022. ASEAN supports initiatives on peatlands and air pollution such as SUPA (2016-2019), focusing on 'sustainable' peatland management, managing forest fire risks, and reducing transboundary haze. — Question 1: What is the primary purpose of ASEAN Joint Statements on Climate Change?", "Đáp án A": "Expressing individual country perspectives", "Đáp án B": "Articulating ASEAN's common position during COPs", "Đáp án C": "Providing annual climate change summaries", "Đáp án D": "Critiquing UNFCCC negotiations", "Đáp án đúng": "B"}, {"Chủ đề": "Reading 6: ASEAN Climate Change", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 6 (ASEAN Climate Change) — Question 2: When are ASEAN Joint Statements on Climate Change adopted?", "Đáp án A": "During the annual ASEAN Summits", "Đáp án B": "During annual meetings of the European Union", "Đáp án C": "At meetings of individual ASEAN Member States", "Đáp án D": "During regional forestry projects", "Đáp án đúng": "A"}, {"Chủ đề": "Reading 6: ASEAN Climate Change", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 6 (ASEAN Climate Change) — Question 3: The word 'sustainable' in the 2nd paragraph is closest in meaning to ______.", "Đáp án A": "current", "Đáp án B": "renewable", "Đáp án C": "supportive", "Đáp án D": "stable", "Đáp án đúng": "D"}, {"Chủ đề": "Reading 6: ASEAN Climate Change", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 6 (ASEAN Climate Change) — Question 4: The word 'those' in the 1st paragraph refers to ______.", "Đáp án A": "initiatives", "Đáp án B": "leaders", "Đáp án C": "statements", "Đáp án D": "negotiations", "Đáp án đúng": "C"}, {"Chủ đề": "Reading 6: ASEAN Climate Change", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Reading 6 (ASEAN Climate Change) — Question 5: Based on the passage, which action would best help ASEAN address the adverse impacts of climate change?", "Đáp án A": "Each country develops climate policies without regional cooperation.", "Đáp án B": "ASEAN countries cooperate to manage peatlands and reduce forest fires.", "Đáp án C": "ASEAN Leaders stop discussing climate change at annual summits.", "Đáp án D": "ASEAN Member States focus only on their own economic development.", "Đáp án đúng": "B"}, {"Chủ đề": "Writing 1: Sentence Arrangement", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 1: Dear Anna, | a. You need to go to bed early and sleep for eight hours every night because good rest gives your mind energy. | b. If you want to stay healthy, you should eat fresh fruit and green vegetables for breakfast. | c. I am writing to share some simple tips for living a long and healthy life. | d. If we stay positive, drink water and laugh with friends, we can enjoy a longer and happier life. | e. I also walk with my family or ride my bicycle in the park when the weather is warm and sunny. | Your friend, LK", "Đáp án A": "c – b – e – a – d", "Đáp án B": "e – b – c – a – d", "Đáp án C": "c – a – e – b – d", "Đáp án D": "b – e – c – a – d", "Đáp án đúng": "A"}, {"Chủ đề": "Writing 1: Sentence Arrangement", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 2: a. Besides, drinking enough water and sleeping eight hours every night help us stay healthy. | b. Finally, we should talk and smile with our friends, even when we are busy, to enjoy life together. | c. Firstly, we should eat fresh fruit and green vegetables every morning because they give us energy. | d. Secondly, walking or cycling in a quiet park helps us stay fit. | e. Many people want to live a long and healthy life, so they need to take care of their bodies every day.", "Đáp án A": "e – d – c – a – b", "Đáp án B": "e – c – d – a – b", "Đáp án C": "c – e – d – b – a", "Đáp án D": "e – c – a – d – b", "Đáp án đúng": "B"}, {"Chủ đề": "Writing 1: Sentence Arrangement", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 3: Dear Grandpa, | a. We can talk more about our different generations when you visit us next week because I miss you very much. | b. Although you love listening to old folk music, I prefer playing energetic pop songs with my friends. | c. I am writing this letter because you always say that young people no longer use paper. | d. When you were a young student, you walked long distances to school because your family did not have a car. | e. If you visit our house next Sunday, my mother will cook your favourite traditional dinner. | Love, LK", "Đáp án A": "c – d – b – e – a", "Đáp án B": "b – c – d – a – e", "Đáp án C": "c – b – d – e – a", "Đáp án D": "c – b – e – d – a", "Đáp án đúng": "A"}, {"Chủ đề": "Writing 1: Sentence Arrangement", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 4: a. For example, grandparents often share life lessons, while teenagers prefer communicating through funny memes. | b. Moreover, the two generations can learn from each other by sharing traditional skills and digital knowledge. | c. In conclusion, respecting differences helps families build stronger relationships. | d. Similarly, older people may enjoy drinking black coffee, whereas young people prefer iced boba tea. | e. Nowadays, the generation gap can bring both differences and opportunities for family members to learn from one another.", "Đáp án A": "e – a – d – b – c", "Đáp án B": "a – e – b – d – c", "Đáp án C": "c – e – d – a – b", "Đáp án D": "e – a – b – c – d", "Đáp án đúng": "A"}, {"Chủ đề": "Writing 1: Sentence Arrangement", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 5: Dear Alex, | a. For example, robots will bring us hot food when we feel hungry or tired. | b. In these future cities, we will see tall buildings, green trees and beautiful flowers. | c. What do you think about this future world? Write back to me soon! | d. Moreover, children can play safely because electric cars will fly above the streets. | e. I am writing to share my dreams about the cities of the future. | Your friend,", "Đáp án A": "e – d – b – a – c", "Đáp án B": "b – e – a – d – c", "Đáp án C": "d – a – e – c – b", "Đáp án D": "e – b – a – d – c", "Đáp án đúng": "D"}, {"Chủ đề": "Writing 1: Sentence Arrangement", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 6: a. Moreover, smart traffic systems will reduce traffic jams and save people's time. | b. Finally, floating schools will allow children to learn about marine life. | c. Future cities will use modern technology to make people's lives easier and more comfortable. | d. In addition, robots will collect rubbish and keep public areas clean. | e. For example, smart buildings will use solar energy to produce electricity.", "Đáp án A": "c – d – a – e – b", "Đáp án B": "c – e – a – d – b", "Đáp án C": "e – c – a – b – d", "Đáp án D": "c – a – e – b – d", "Đáp án đúng": "B"}, {"Chủ đề": "Writing 1: Sentence Arrangement", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 7: Dear future investors, | a. Vietnam’s participation in ASEAN has promoted economic growth through trade agreements and foreign investment. | b. I am confident that ASEAN will continue to strengthen economic cooperation among its members. | c. Furthermore, Vietnam has expanded its trade relations and access to global markets through ASEAN. | d. Thank you for considering Vietnam and ASEAN as your investment partners. | e. By investing in this region, you can support its sustainable and inclusive development.", "Đáp án A": "a – c – e – b – d", "Đáp án B": "a – e – c – d – b", "Đáp án C": "c – a – b – e – d", "Đáp án D": "d – a – c – b – e", "Đáp án đúng": "A"}, {"Chủ đề": "Writing 1: Sentence Arrangement", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 8: Dear ASEAN partners, | a. Vietnam has actively contributed to ASEAN's efforts to address security and environmental challenges. | b. I believe Vietnam will continue to promote regional stability and peace. | c. Moreover, through the ASEAN Regional Forum, Vietnam supports cooperation and diplomacy. | d. Thank you for your continued support of Vietnam's role in ASEAN. | e. By working together, we can build a safer and more stable Southeast Asia.", "Đáp án A": "a – e – c – b – d", "Đáp án B": "c – a – e – d – b", "Đáp án C": "a – c – e – b – d", "Đáp án D": "e – a – b – c – d", "Đáp án đúng": "C"}, {"Chủ đề": "Writing 1: Sentence Arrangement", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 9: a. Vietnam joined ASEAN in 1995 and has actively contributed to regional development. | b. As a result, these activities help maintain peace and cooperation among member countries. | c. One important benefit is that ASEAN has helped Vietnam expand its international trade. | d. Additionally, Vietnam works with other members to address challenges such as climate change. | e. Overall, Vietnam's contributions have strengthened regional unity and cooperation.", "Đáp án A": "a – c – d – b – e", "Đáp án B": "a – b – c – e – d", "Đáp án C": "c – a – b – d – e", "Đáp án D": "d – a – c – b – e", "Đáp án đúng": "A"}, {"Chủ đề": "Writing 1: Sentence Arrangement", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 10: a. Reducing carbon footprints at an individual level can make a meaningful impact on global warming. | b. Additionally, small daily actions, like conserving energy and reducing waste, contribute to overall emissions reduction. | c. Together, these efforts help combat climate change and preserve the environment for future generations. | d. Many people are unaware of how their daily habits contribute to global warming. | e. With greater awareness and small lifestyle changes, everyone can play a role in slowing down global warming.", "Đáp án A": "d – a – b – e – c", "Đáp án B": "a – d – e – c – b", "Đáp án C": "d – a – c – b – e", "Đáp án D": "a – c – b – d – e", "Đáp án đúng": "A"}, {"Chủ đề": "Writing 1: Sentence Arrangement", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 11: Dear Environmental Advocates, | a. Rising greenhouse gas emissions are causing serious damage to our planet. | b. Together, we can protect the Earth through small but meaningful actions. | c. Therefore, I urge you to reduce your carbon footprint and encourage others to do the same. | d. Thank you for your commitment to protecting the environment. | e. Global warming is no longer a distant threat; it is a serious problem that requires urgent action.", "Đáp án A": "e – a – c – b – d", "Đáp án B": "a – e – b – d – c", "Đáp án C": "e – c – a – d – b", "Đáp án D": "b – e – a – c – d", "Đáp án đúng": "A"}, {"Chủ đề": "Writing 1: Sentence Arrangement", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 12: a. Scientists warn that deforestation contributes significantly to global warming. | b. One effective solution is to protect existing forests and plant more trees. | c. This is because forests absorb CO2 from the atmosphere and act as natural carbon sinks. | d. As a result, reforestation can help reduce the impact of global warming. | e. Additionally, individuals can support forest protection by using fewer paper products.", "Đáp án A": "a – b – c – e – d", "Đáp án B": "c – a – b – d – e", "Đáp án C": "a – c – b – e – d", "Đáp án D": "a – e – c – b – d", "Đáp án đúng": "A"}, {"Chủ đề": "Writing 2: Sentence Transformation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 1: Lan moved to this city in 2020 and still lives here.", "Đáp án A": "Lan lived in this city for 2020 and then moved away.", "Đáp án B": "Lan has lived in this city since 2020.", "Đáp án C": "Lan had lived in this city since 2020.", "Đáp án D": "Lan is living in this city for 2020.", "Đáp án đúng": "B"}, {"Chủ đề": "Writing 2: Sentence Transformation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 2: I last visited my grandparents two years ago.", "Đáp án A": "I have visited my grandparents for two years.", "Đáp án B": "I didn't visit my grandparents for two years.", "Đáp án C": "I haven't visited my grandparents for two years.", "Đáp án D": "I haven't visited my grandparents since two years.", "Đáp án đúng": "C"}, {"Chủ đề": "Writing 2: Sentence Transformation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 3: You should get enough sleep to maintain good health.", "Đáp án A": "It is advisable for you to get enough sleep to maintain good health.", "Đáp án B": "You mustn't get enough sleep to maintain good health.", "Đáp án C": "You don't need to get enough sleep to maintain good health.", "Đáp án D": "It is impossible for you to get enough sleep to maintain good health.", "Đáp án đúng": "A"}, {"Chủ đề": "Writing 2: Sentence Transformation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 4: Students mustn't use mobile phones during family meals.", "Đáp án A": "Students don't have to use mobile phones during family meals.", "Đáp án B": "Students are allowed to use mobile phones during family meals.", "Đáp án C": "Students should use mobile phones during family meals.", "Đáp án D": "Students are not allowed to use mobile phones during family meals.", "Đáp án đúng": "D"}, {"Chủ đề": "Writing 2: Sentence Transformation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 5: My brother enjoys doing volunteer work in his free time.", "Đáp án A": "My brother dislikes doing volunteer work in his free time.", "Đáp án B": "My brother is fond of doing volunteer work in his free time.", "Đáp án C": "My brother avoids doing volunteer work in his free time.", "Đáp án D": "My brother refuses to do volunteer work in his free time.", "Đáp án đúng": "B"}, {"Chủ đề": "Writing 2: Sentence Transformation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 6: They started using renewable energy three years ago and still use it now.", "Đáp án A": "They used renewable energy for three years before stopping.", "Đáp án B": "They have used renewable energy since three years.", "Đáp án C": "They have used renewable energy for three years.", "Đáp án D": "They are using renewable energy three years ago.", "Đáp án đúng": "C"}, {"Chủ đề": "Writing 2: Sentence Transformation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 7: The last time Nam took part in an ASEAN cultural exchange programme was in 2023.", "Đáp án A": "Nam has taken part in an ASEAN cultural exchange programme for 2023.", "Đáp án B": "Nam didn't take part in an ASEAN cultural exchange programme since 2023.", "Đáp án C": "Nam has never taken part in an ASEAN cultural exchange programme.", "Đáp án D": "Nam hasn't taken part in an ASEAN cultural exchange programme since 2023.", "Đáp án đúng": "D"}, {"Chủ đề": "Writing 2: Sentence Transformation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 8: It is essential for young people to respect different generations' opinions.", "Đáp án A": "Young people must respect different generations' opinions.", "Đáp án B": "Young people might respect different generations' opinions.", "Đáp án C": "Young people mustn't respect different generations' opinions.", "Đáp án D": "Young people don't need to respect different generations' opinions.", "Đáp án đúng": "A"}, {"Chủ đề": "Writing 2: Sentence Transformation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 9: She is interested in joining the community project to protect the environment.", "Đáp án A": "She avoids joining the community project to protect the environment.", "Đáp án B": "She enjoys joining the community project to protect the environment.", "Đáp án C": "She refuses to join the community project to protect the environment.", "Đáp án D": "She dislikes joining the community project to protect the environment.", "Đáp án đúng": "B"}, {"Chủ đề": "Writing 2: Sentence Transformation", "Loại câu hỏi": "Trắc nghiệm", "Câu hỏi": "Question 10: It's very important for us to keep farm animals cool in hot weather.", "Đáp án A": "Keeping farm animals cool in hot weather is very important for us.", "Đáp án B": "Keep farm animals cool in hot weather is very important for us.", "Đáp án C": "To keeping farm animals cool in hot weather is very important for us.", "Đáp án D": "Keeping farm animals cool in hot weather are very important for us.", "Đáp án đúng": "A"}];
+  let activeQuestions = [];
+  let timerInterval = null;
+  let remainingSeconds = 2700;
+  let isSubmitted = false;
+
+  function populateTopics() {
+    const select = document.getElementById('topicFilter');
+    select.innerHTML = `<option value="ALL">Tất cả các chuyên đề (${ALL_QUESTIONS.length} câu)</option>`;
+    const topics = [...new Set(ALL_QUESTIONS.map(q => q['Chủ đề']).filter(Boolean))];
+    topics.forEach(t => {
+      const count = ALL_QUESTIONS.filter(q => q['Chủ đề'] === t).length;
+      const opt = document.createElement('option');
+      opt.value = t;
+      opt.textContent = `${t} (${count} câu)`;
+      select.appendChild(opt);
+    });
+  }
+
+  populateTopics();
+
+  function shuffleArray(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function startQuiz() {
+    const topic = document.getElementById('topicFilter').value;
+    const mins = parseInt(document.getElementById('timeInput').value) || 45;
+    const shouldShuffle = document.getElementById('shuffleCheck').checked;
+
+    let filtered = ALL_QUESTIONS.filter(q => (topic === 'ALL' || q['Chủ đề'] === topic));
+
+    if (filtered.length === 0) {
+      alert('Không có câu hỏi nào phù hợp với bộ lọc đã chọn!');
+      return;
+    }
+
+    if (shouldShuffle) {
+      const grouped = [];
+      const topics = [...new Set(filtered.map(q => q['Chủ đề']))];
+      topics.forEach(t => {
+        grouped.push(...shuffleArray(filtered.filter(q => q['Chủ đề'] === t)));
+      });
+      activeQuestions = grouped;
+    } else {
+      activeQuestions = [...filtered];
+    }
+
+    isSubmitted = false;
+    document.getElementById('setupScreen').classList.add('hidden');
+    document.getElementById('resultBanner').style.display = 'none';
+    document.getElementById('quizArea').classList.remove('hidden');
+    document.getElementById('bottomSubmitWrap').classList.remove('hidden');
+    document.getElementById('timerBox').style.display = 'flex';
+
+    renderQuestions();
+    startTimer(mins * 60);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById('questionsContainer');
+    container.innerHTML = '';
+
+    let currentTopic = '';
+    activeQuestions.forEach((q, idx) => {
+      const type = q['Loại câu hỏi'] || 'Trắc nghiệm';
+      const topic = q['Chủ đề'] || '';
+      if (topic !== currentTopic) {
+        currentTopic = topic;
+        const secTitle = document.createElement('div');
+        secTitle.className = 'section-title';
+        secTitle.textContent = topic.toUpperCase();
+        container.appendChild(secTitle);
+      }
+
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.id = `q-card-${idx}`;
+
+      let html = `
+        <div class="q-meta">
+          <span>Câu ${idx + 1} • ${topic}</span>
+          <span>${type}</span>
+        </div>
+        <div class="q-text">${q['Câu hỏi']}</div>
+      `;
+
+      if (type === 'Trắc nghiệm') {
+        html += `<div class="options-list">`;
+        ['A', 'B', 'C', 'D'].forEach(letter => {
+          const optText = q[`Đáp án ${letter}`];
+          if (optText) {
+            html += `
+              <label class="option-item" id="opt-${idx}-${letter}">
+                <input type="radio" name="q_${idx}" value="${letter}">
+                <span><strong>${letter}.</strong> ${optText}</span>
+              </label>
+            `;
+          }
+        });
+        html += `</div>`;
+      } else if (type === 'Đúng/Sai') {
+        html += `
+          <table class="tf-table">
+            <thead>
+              <tr>
+                <th>Mệnh đề</th>
+                <th class="tf-center">Đúng</th>
+                <th class="tf-center">Sai</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+        ['A', 'B', 'C', 'D'].forEach((letter, subIdx) => {
+          const stmt = q[`Đáp án ${letter}`];
+          if (stmt) {
+            html += `
+              <tr id="tf-row-${idx}-${subIdx}">
+                <td>${stmt}</td>
+                <td class="tf-center"><input type="radio" name="tf_${idx}_${subIdx}" value="Đ"></td>
+                <td class="tf-center"><input type="radio" name="tf_${idx}_${subIdx}" value="S"></td>
+              </tr>
+            `;
+          }
+        });
+        html += `</tbody></table>`;
+      } else {
+        html += `
+          <div class="short-input-wrap">
+            <input type="text" id="short_${idx}" placeholder="Nhập đáp án của bạn...">
+          </div>
+        `;
+      }
+
+      html += `<div id="fb-${idx}"></div>`;
+      card.innerHTML = html;
+      container.appendChild(card);
+    });
+  }
+
+  function startTimer(seconds) {
+    clearInterval(timerInterval);
+    remainingSeconds = seconds;
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      remainingSeconds--;
+      updateTimerDisplay();
+      if (remainingSeconds <= 0) {
+        clearInterval(timerInterval);
+        alert('Hết thời gian làm bài! Hệ thống sẽ tự động nộp bài.');
+        submitQuiz();
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const m = Math.floor(remainingSeconds / 60);
+    const s = remainingSeconds % 60;
+    document.getElementById('timeDisplay').textContent =
+      `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function normalizeStr(str) {
+    return String(str || '').trim().replace(/\s+/g, '').replace('.', ',');
+  }
+
+  function submitQuiz() {
+    if (isSubmitted) return;
+    isSubmitted = true;
+    clearInterval(timerInterval);
+    document.getElementById('bottomSubmitWrap').classList.add('hidden');
+
+    let earnedPoints = 0;
+    let totalPoints = 0;
+    let correctCount = 0;
+
+    activeQuestions.forEach((q, idx) => {
+      const type = q['Loại câu hỏi'] || 'Trắc nghiệm';
+      const ans = String(q['Đáp án đúng'] || '').trim();
+      const fbEl = document.getElementById(`fb-${idx}`);
+
+      if (type === 'Trắc nghiệm') {
+        totalPoints += 1;
+        const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
+        const userVal = selected ? selected.value : '';
+
+        ['A', 'B', 'C', 'D'].forEach(letter => {
+          const el = document.getElementById(`opt-${idx}-${letter}`);
+          if (!el) return;
+          if (letter === ans) el.classList.add('correct');
+          else if (letter === userVal && userVal !== ans) el.classList.add('wrong');
+        });
+
+        if (userVal === ans) {
+          earnedPoints += 1;
+          correctCount += 1;
+          fbEl.innerHTML = `<span class="feedback-badge fb-correct">Chính xác! Đáp án: ${ans}</span>`;
+        } else {
+          fbEl.innerHTML = `<span class="feedback-badge fb-wrong">Chưa đúng! Đáp án đúng là: ${ans}</span>`;
+        }
+      } else if (type === 'Đúng/Sai') {
+        totalPoints += 1;
+        const expectedParts = ans.split('-').map(s => s.trim().toUpperCase());
+        let subCorrect = 0;
+        expectedParts.forEach((exp, subIdx) => {
+          const sel = document.querySelector(`input[name="tf_${idx}_${subIdx}"]:checked`);
+          const uVal = sel ? sel.value : '';
+          const row = document.getElementById(`tf-row-${idx}-${subIdx}`);
+          if (uVal === exp) {
+            subCorrect++;
+            if (row) row.style.background = '#ecfdf5';
+          } else {
+            if (row) row.style.background = '#fef2f2';
+          }
+        });
+
+        const tfWeights = [0, 0.1, 0.25, 0.5, 1.0];
+        earnedPoints += tfWeights[subCorrect] || 0;
+        if (subCorrect === 4) correctCount += 1;
+
+        fbEl.innerHTML = `<span class="feedback-badge ${subCorrect === 4 ? 'fb-correct' : 'fb-wrong'}">Đúng ${subCorrect}/4 ý • Đáp án chuẩn: ${ans}</span>`;
+      } else {
+        totalPoints += 1;
+        const inp = document.getElementById(`short_${idx}`);
+        const uVal = normalizeStr(inp ? inp.value : '');
+        const expVal = normalizeStr(ans);
+
+        if (uVal === expVal && uVal !== '') {
+          earnedPoints += 1;
+          correctCount += 1;
+          if (inp) inp.style.borderColor = '#10b981';
+          fbEl.innerHTML = `<span class="feedback-badge fb-correct">Chính xác! Đáp án: ${ans}</span>`;
+        } else {
+          if (inp) inp.style.borderColor = '#ef4444';
+          fbEl.innerHTML = `<span class="feedback-badge fb-wrong">Chưa đúng! Đáp án đúng là: ${ans}</span>`;
+        }
+      }
+    });
+
+    document.querySelectorAll('#questionsContainer input').forEach(el => el.disabled = true);
+
+    const score10 = totalPoints > 0 ? ((earnedPoints / totalPoints) * 10).toFixed(2) : '0.00';
+    document.getElementById('scoreText').textContent = `${score10} / 10 điểm`;
+    document.getElementById('detailText').textContent =
+      `Hoàn thành chính xác ${correctCount}/${activeQuestions.length} câu hỏi.`;
+    document.getElementById('resultBanner').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetToSetup() {
+    clearInterval(timerInterval);
+    document.getElementById('timerBox').style.display = 'none';
+    document.getElementById('quizArea').classList.add('hidden');
+    document.getElementById('resultBanner').style.display = 'none';
+    document.getElementById('setupScreen').classList.remove('hidden');
+  }
+
+  function handleCSVUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const text = e.target.result;
+      const parsed = parseCSV(text);
+      if (parsed.length > 0) {
+        ALL_QUESTIONS = parsed;
+        populateTopics();
+        alert(`Đã nạp thành công ${parsed.length} câu hỏi từ file CSV!`);
+      }
+    };
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  function parseCSV(str) {
+    const rows = [];
+    let row = [];
+    let cur = '';
+    let inQuotes = false;
+    for (let i = 0; i < str.length; i++) {
+      const c = str[i];
+      const next = str[i + 1];
+      if (inQuotes) {
+        if (c === '"' && next === '"') { cur += '"'; i++; }
+        else if (c === '"') inQuotes = false;
+        else cur += c;
+      } else {
+        if (c === '"') inQuotes = true;
+        else if (c === ',') { row.push(cur); cur = ''; }
+        else if (c === '\r' && next === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; i++; }
+        else if (c === '\n' || c === '\r') { row.push(cur); rows.push(row); row = []; cur = ''; }
+        else cur += c;
+      }
+    }
+    if (cur || row.length > 0) { row.push(cur); rows.push(row); }
+    if (rows.length < 2) return [];
+    const headers = rows[0].map(h => h.trim().replace(/^\uFEFF/, ''));
+    return rows.slice(1).filter(r => r.length >= 3 && r[2].trim()).map(r => {
+      const obj = {};
+      headers.forEach((h, i) => obj[h] = (r[i] || '').trim());
+      return obj;
+    });
+  }
+</script>
+</body>
+</html>
